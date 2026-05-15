@@ -1,0 +1,113 @@
+.character-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--card-shadow);
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 300px;
+}
+
+.character-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+    border-color: var(--accent-color) !important;
+}
+
+.image-container {
+    position: relative;
+    height: 180px;
+    border-radius: 12px 12px 0 0;
+}
+
+.character-img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.character-card:hover .character-img {
+    transform: scale(1.05);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+}
+
+.btn-favorite {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 2;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.btn-favorite:hover {
+    background: #ffffff;
+    transform: scale(1.1);
+}
+
+.btn-favorite i {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.btn-favorite i.active {
+    color: #ef4444; /* Standard Red for favorites in light mode */
+}
+
+.status-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    backdrop-filter: blur(4px);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-primary);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.status-alive { color: #10b981; }
+.status-dead { color: #ef4444; }
+.status-unknown { color: #6b7280; }
+
+.character-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.character-species {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.location-text {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+.arrow-icon {
+    font-size: 0.65rem;
+    color: var(--accent-color);
+    opacity: 0.5;
+}

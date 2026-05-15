@@ -1,0 +1,29 @@
+<div class="card character-card glass h-100 overflow-hidden" (click)="viewDetails.emit()">
+    <div class="image-container overflow-hidden">
+        <img [src]="character.image" class="card-img-top character-img" [alt]="character.name" loading="lazy">
+        <div class="overlay"></div>
+        
+        <button class="btn btn-favorite glass" (click)="onToggleFavorite($event)">
+            <i class="pi" [class.pi-star-fill]="isFavorite" [class.active]="isFavorite" [class.pi-star]="!isFavorite"></i>
+        </button>
+
+        <div class="status-indicator" 
+             [class.status-alive]="character.status == 'Alive'" 
+             [class.status-dead]="character.status == 'Dead'" 
+             [class.status-unknown]="character.status != 'Alive' && character.status != 'Dead'">
+            {{ character.status }}
+        </div>
+    </div>
+    
+    <div class="card-body py-3">
+        <h5 class="character-name text-truncate mb-1">{{ character.name }}</h5>
+        <p class="character-species mb-0">{{ character.species }} · {{ character.gender }}</p>
+    </div>
+    
+    <div class="card-footer glass border-0 bg-transparent py-2 px-3 d-flex justify-content-between align-items-center">
+        <span class="location-text text-truncate">
+            <i class="pi pi-map-marker me-1"></i> {{ character.location?.name }}
+        </span>
+        <i class="pi pi-chevron-right arrow-icon"></i>
+    </div>
+</div>

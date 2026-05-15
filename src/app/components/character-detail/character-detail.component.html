@@ -1,0 +1,62 @@
+<div class="detail-container glass-dark p-0 overflow-hidden rounded-4">
+    <div class="modal-header-image position-relative">
+        <img [src]="character.image" class="w-100 h-100 object-fit-cover" [alt]="character.name" loading="lazy">
+        <div class="image-gradient"></div>
+        <button class="btn-close-custom glass" (click)="close()">
+            <i class="pi pi-times"></i>
+        </button>
+        <div class="header-content p-4">
+            <span class="id-tag">#{{ character.id }}</span>
+            <h2 class="display-6 fw-bold mb-0">{{ character.name }}</h2>
+            <div class="status-pill mt-2" [ngClass]="{
+                'status-alive': character.status == 'Alive',
+                'status-dead': character.status == 'Dead',
+                'status-unknown': character.status == 'unknown'
+            }">
+                <span class="pulse-dot"></span> {{ character.status }}
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-body p-4">
+        <div class="row g-4">
+            <div class="col-6">
+                <div class="info-card glass p-3 rounded-3 h-100">
+                    <label class="info-label">SPECIES</label>
+                    <div class="info-value">{{ character.species }}</div>
+                    <i class="pi pi-user icon-subtle"></i>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="info-card glass p-3 rounded-3 h-100">
+                    <label class="info-label">GENDER</label>
+                    <div class="info-value">{{ character.gender }}</div>
+                    <i class="pi pi-info-circle icon-subtle"></i>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="info-card glass p-3 rounded-3">
+                    <label class="info-label">ORIGIN DIMENSION</label>
+                    <div class="info-value">{{ character.origin?.name }}</div>
+                    <i class="pi pi-globe icon-subtle"></i>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="info-card glass p-3 rounded-3 highlight-card">
+                    <label class="info-label">CURRENT LOCATION</label>
+                    <div class="info-value">{{ character.location?.name }}</div>
+                    <i class="pi pi-map-marker icon-subtle"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="episode-count mt-4 text-center">
+            <div class="text-secondary text-uppercase small letter-spacing-wide mb-1">Appearances</div>
+            <div class="display-6 fw-bold text-accent">{{ character.episode?.length }} Episodes</div>
+        </div>
+    </div>
+
+    <div class="modal-footer border-0 p-4 pt-0">
+        <button class="btn btn-close-modal w-100" (click)="close()">Close Intelligence Report</button>
+    </div>
+</div>
